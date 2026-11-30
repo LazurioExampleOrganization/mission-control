@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 4.4.0 — 2026-11-30
+
 ### For whoever runs it
 
 - The stack profile release `app-data@2027.04`: `@lazurio/module-kit` v0.7.0
