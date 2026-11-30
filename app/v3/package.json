@@ -23,7 +23,7 @@
   "dependencies": {
     "@fontsource-variable/inter-tight": "5.3.0",
     "@fontsource/geist-mono": "5.3.0",
-    "@lazurio/module-kit": "github:Lazurio/module-kit#v0.6.0",
+    "@lazurio/module-kit": "github:Lazurio/module-kit#v0.7.0",
     "@lazurio/repository-db": "github:Lazurio/repository-db#v3.4.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",

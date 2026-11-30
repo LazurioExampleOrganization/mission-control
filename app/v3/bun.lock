@@ -7,7 +7,7 @@
       "dependencies": {
         "@fontsource-variable/inter-tight": "5.3.0",
         "@fontsource/geist-mono": "5.3.0",
-        "@lazurio/module-kit": "github:Lazurio/module-kit#v0.6.0",
+        "@lazurio/module-kit": "github:Lazurio/module-kit#v0.7.0",
         "@lazurio/repository-db": "github:Lazurio/repository-db#v3.4.0",
         "react": "19.3.1",
         "react-dom": "19.3.1",
@@ -51,7 +51,7 @@
 
     "@fontsource/geist-mono": ["@fontsource/geist-mono@5.3.0", "", {}, "sha512-UtJ1BBBCVpMYdIcW7nEB45UAoAw5M53ZXs2t0ciPW+IokuAAIc56M8+kW5tXbRJCTpDw4XTtU7proT6NdQAHTg=="],
 
-    "@lazurio/module-kit": ["@lazurio/module-kit@github:Lazurio/module-kit#b3e34fe", {}, "Lazurio-module-kit-b3e34fe", "sha512-b56OFb9s/nkGsnh+4/DADKXavRv+Iler2xEshIv7cnTbNCkbCoqp+NRu3/28v2hr/fN4kvLAL/lctPpexLUBpA=="],
+    "@lazurio/module-kit": ["@lazurio/module-kit@github:Lazurio/module-kit#47f747a", {}, "Lazurio-module-kit-47f747a", "sha512-Sl9VV0ipFw4SB8ZYROSXIuQittkOD5/IRBmrkvBSq9GDv5dojv6l5mh36ec/UI73PUqxa/T8RZh4K3gkCuQIbg=="],
 
     "@lazurio/repository-db": ["@lazurio/repository-db@github:Lazurio/repository-db#f4f15a8", { "dependencies": { "yaml": "^2.8.0" }, "peerDependencies": { "react": ">=18" }, "optionalPeers": ["react"], "bin": { "repository-db": "./src/cli.ts" } }, "Lazurio-repository-db-f4f15a8", "sha512-MJm+QKeweW6Bt8oU5ks5UDYBF0BIW6OL7DBxiTvEEopHk/qzIjblSnQ+HRty13g510k8T0o/CtOtMkmEWLCXSA=="],
 
