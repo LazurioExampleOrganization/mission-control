@@ -1,6 +1,8 @@
 import { describe, expect, test } from "bun:test";
+import { mkdtempSync, rmSync } from "node:fs";
 import { createServer } from "node:net";
-import { dirname, resolve } from "node:path";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
 import packageJson from "../package.json";
 
 // The start contract of the Module Standard: Lazurio runs the `dev` script
@@ -63,6 +65,47 @@ describe("start contract", () => {
       const exitCode = await server.exited;
       // Windows has no SIGTERM; the platform terminates the process instead.
       if (process.platform !== "win32") expect(exitCode).toBe(0);
+    },
+    startTimeoutMs + 30_000,
+  );
+
+  // An Application host names only the App's unix socket and its external
+  // origin, never a host and port (Module Standard, "Host and port").
+  test.skipIf(process.platform === "win32")(
+    "listens on the unix socket an Application host names, and only there",
+    async () => {
+      const directory = mkdtempSync(join(tmpdir(), "mission-control-socket-"));
+      const socket = join(directory, "app.sock");
+      const server = Bun.spawn([process.execPath, "run", runtime.dev_script], {
+        cwd: app,
+        env: {
+          ...baseEnv,
+          [`${variable}_SOCKET`]: socket,
+          [`${variable}_EXTERNAL_ORIGIN`]: "https://mission-control.example.invalid",
+        },
+        stdout: "ignore",
+        stderr: "inherit",
+      });
+      try {
+        const ask = (host: string) =>
+          fetch(`http://localhost${entrypoint.health.path}`, {
+            unix: socket,
+            headers: { host },
+            redirect: "manual",
+          } as RequestInit);
+        const deadline = Date.now() + startTimeoutMs;
+        let health: Response | null = null;
+        while (health === null && Date.now() < deadline) {
+          health = await ask("mission-control.example.invalid").catch(() => null);
+          if (health === null) await Bun.sleep(200);
+        }
+        expect(health?.status).toBe(503);
+        expect((await ask("foreign.invalid")).status).toBe(403);
+      } finally {
+        server.kill("SIGTERM");
+      }
+      expect(await server.exited).toBe(0);
+      rmSync(directory, { recursive: true, force: true });
     },
     startTimeoutMs + 30_000,
   );
