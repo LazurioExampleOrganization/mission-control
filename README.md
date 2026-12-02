@@ -158,7 +158,7 @@ This is the Mission Control of
 [Lazurio Example Organization](https://github.com/LazurioExampleOrganization),
 taken from the Lazurio Marketplace template
 [`LazurioTemplates/mission-control`](https://github.com/LazurioTemplates/mission-control)
-at v4.3.0 (`5d9db52ca6bb3ba6aa74cea31e185207205396d5`). Its data is the
+at v4.5.0 (`c52d8278d8d58c852aac2d0e039202c64945c992`). Its data is the
 fictional plans and roadmaps of
 [`LazurioExampleOrganization/mission-control-data`](https://github.com/LazurioExampleOrganization/mission-control-data)
 (branch `v3`). How this copy is reviewed and what it keeps of its own is in
