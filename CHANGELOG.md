@@ -2,6 +2,28 @@
 
 ## Unreleased
 
+### For whoever runs it
+
+- The stack profile release `app-data@2027.05`: `@lazurio/module-kit` v0.9.0
+  instead of v0.7.0. On an Application host the App listens on the unix
+  socket the host names (`LAZURIO_RUNTIME_LISTENER_WEB_SOCKET`), which only its
+  own account and root reach and only the gateway connects to; in an
+  Environment it listens on host and port as before (`serveOptions`, in
+  `app/v3/src/server/serve.ts`). On the socket its own origin is the external
+  one alone, with no loopback page.
+- In production nobody on the server is the App's Admin without the gateway's
+  statement (module-kit 0.9.0, `appAccess`): a request to the loopback, or a
+  production runtime without an external origin, learns nothing (403) instead
+  of reading as the Environment's own entry. Requests through the gateway
+  count as before, on a socket or a port alike. **For the Admin taking this
+  release:** anything on the Application host that called the App directly
+  (a script, a cron job or a health check of its own on `127.0.0.1` or the
+  socket) stops getting data and gets 403 `forbidden` for every API call;
+  `/healthz` still answers. Such a caller has to go through the gateway with
+  a person's or a sibling Module's sign-in instead.
+- Taking this release in an Organization changes nothing in its data or its
+  data repository.
+
 ## 4.4.0 — 2026-11-30
 
 ### For whoever runs it

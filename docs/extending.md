@@ -82,10 +82,10 @@ git merge --no-ff <commit>
 ## Stack profile releases
 
 The template follows the stack profile [`app-data`](https://github.com/Lazurio/LazurioPlatform/blob/main/docs/stack-profiles.md#app-data)
-(release 2027.04, `app-data@2027.04`): exact versions of
+(release 2027.05, `app-data@2027.05`): exact versions of
 Bun, TypeScript, Vite, React, Biome, Zod, repository-db and module-kit
 (see `app/v3/package.json`). A **stack profile release** moves those versions
-together, for example `app-data@2027.04` to `app-data@2027.05`: one template release that
+together, for example `app-data@2027.05` to `app-data@2027.06`: one template release that
 updates `packageManager`, the exact versions, `bun.lock`, the CI's Bun and, if
 the formatter changed, reformats once. Organizations take it by merging its
 tag like any other release. Between profile releases only patch versions with
@@ -98,6 +98,12 @@ the page Bun bundles in a development run. Only a run started with
 Lazurio's shell and `<lazurio-buddy version="dev">`; Lazurio removes the
 variable from every run it starts, so STAGING, production and the build in
 `dist/` get nothing.
+
+Release 2027.05 moves `@lazurio/module-kit` to v0.9.0: on an Application host
+the App listens on the unix socket the host names
+(`LAZURIO_RUNTIME_LISTENER_WEB_SOCKET`), through `serveOptions` in
+`app/v3/src/server/serve.ts`, and in an Environment on host and port as
+before. `tests/start.test.ts` starts it both ways.
 
 Planned profile releases already known: Vite+ is reconsidered when it
 supports Bun as a runtime and its formatter reaches 1.0; Biome's YAML and
