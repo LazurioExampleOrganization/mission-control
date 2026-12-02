@@ -113,7 +113,7 @@ This repository is the Mission Control of Lazurio Example Organization
 application module `mission-control/`. It follows the Marketplace template
 `LazurioTemplates/mission-control` and takes its releases by merging their
 tags (`docs/extending.md`, "Taking a template release"); the current release
-is v4.3.0 (`5d9db52ca6bb3ba6aa74cea31e185207205396d5`).
+is v4.5.0 (`c52d8278d8d58c852aac2d0e039202c64945c992`).
 
 - **Review and merge** follow the Organization's root `AGENTS.md`: the Team
   `workspace` reviews (`.github/CODEOWNERS`), and a person with live write

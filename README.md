@@ -35,7 +35,7 @@ the public upstream `LazurioTemplates/mission-control` under the MIT license.
 | | |
 | --- | --- |
 | App generation | `app/v3`: data in [repository-db](https://github.com/Lazurio/repository-db) |
-| Stack profile | [`app-data`](https://github.com/Lazurio/LazurioPlatform/blob/main/docs/stack-profiles.md#app-data), release 2027.03 (`app-data@2027.03`): Bun 1.4.4, TypeScript 7.0.2, Vite 8.3.5, React 19.3.1, Biome 2.6.4, Zod 4.6.7, `@lazurio/repository-db` v3.4.0, `@lazurio/module-kit` v0.6.0, exact versions only |
+| Stack profile | [`app-data`](https://github.com/Lazurio/LazurioPlatform/blob/main/docs/stack-profiles.md#app-data), release 2027.05 (`app-data@2027.05`): Bun 1.4.4, TypeScript 7.0.2, Vite 8.3.5, React 19.3.1, Biome 2.6.4, Zod 4.6.7, `@lazurio/repository-db` v3.4.0, `@lazurio/module-kit` v0.9.0, exact versions only |
 | Data | the Organization's own repository `mission-control-data`, branch `v3`, checked out as `db/` |
 | Shape of the data | Zod schemas in `app/v3/src/domain/`; the JSON Schemas of the data repository are generated from them |
 
@@ -158,7 +158,7 @@ This is the Mission Control of
 [Lazurio Example Organization](https://github.com/LazurioExampleOrganization),
 taken from the Lazurio Marketplace template
 [`LazurioTemplates/mission-control`](https://github.com/LazurioTemplates/mission-control)
-at v4.3.0 (`5d9db52ca6bb3ba6aa74cea31e185207205396d5`). Its data is the
+at v4.5.0 (`c52d8278d8d58c852aac2d0e039202c64945c992`). Its data is the
 fictional plans and roadmaps of
 [`LazurioExampleOrganization/mission-control-data`](https://github.com/LazurioExampleOrganization/mission-control-data)
 (branch `v3`). How this copy is reviewed and what it keeps of its own is in
